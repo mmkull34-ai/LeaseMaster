@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Application Form</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --surface-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --text-color: #212529;
+            --error-color: #dc3545;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 20px;
+        }
+        .app-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .app-banner h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        .main-content {
+            max-width: 900px;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        /* Tab Styles */
+        .tabs-container {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .form-section-title {
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .form-subsection {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+        .form-subsection h3, .form-subsection h4 {
+            margin-top: 0;
+            font-size: 1.25rem;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        .remove-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            border: 2px dashed var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .checkbox-group input {
+            margin-right: 0.5rem;
+        }
+        .form-actions-container {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Professional Preview Styles in Tab*/
+        #completed-form-tab .preview-section {
+             margin-bottom: 2rem;
+             padding-bottom: 1rem;
+             border-bottom: 1px solid var(--border-color);
+        }
+         #completed-form-tab .preview-section:last-of-type {
+             border-bottom: none;
+        }
+        #completed-form-tab h3 {
+             font-size: 1.5rem;
+             color: var(--primary-color);
+             margin-bottom: 1.5rem;
+             padding-bottom: 0.5rem;
+             border-bottom: 2px solid var(--primary-color);
+        }
+        #completed-form-tab h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        #completed-form-tab .preview-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        #completed-form-tab .preview-item strong {
+             font-weight: 600;
+             color: #343a40;
+        }
+        #completed-form-tab .preview-photo {
+            max-width: 100px;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-banner">
+        <h1>Rental Application Form</h1>
+        <p>Applying for: <strong id="propertyName">Default Property Name</strong></p>
+    </div>
+
+    <main class="main-content">
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="application-form-tab">Application Form</button>
+            <button class="tab-btn" data-tab="completed-form-tab">Completed Application</button>
+        </div>
+
+        <div id="application-form-tab" class="tab-content active">
+            <form id="rental-application-form">
+                <!-- PERSONAL INFORMATION -->
+                <div class="form-section" id="personal-info-section" data-section-title="Personal Information">
+                    <h2 class="form-section-title">Personal Information</h2>
+                    <div class="form-group">
+                        <label>Applicant Photo</label>
+                        <div class="photo-upload-container">
+                            <div class="photo-preview" id="applicant-photo-preview"><span>Photo Preview</span></div>
+                            <label for="photoUpload" class="btn btn-secondary">Upload Photo</label>
+                            <input type="file" id="photoUpload" data-preview-target="applicant-photo-preview" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">Full Legal Name</label>
+                        <input id="fullName" type="text" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label for="dob">Date of Birth</label><input id="dob" type="date" required></div>
+                        <div class="form-group"><label for="ssn">Social Security Number (SSN)</label><input id="ssn" type="text" required></div>
+                        <div class="form-group"><label for="license">Driver's License or State ID Number</label><input id="license" type="text"></div>
+                        <div class="form-group"><label for="phone">Phone Number</label><input id="phone" type="tel" required></div>
+                        <div class="form-group"><label for="email">Email Address</label><input id="email" type="email" required></div>
+                    </div>
+                </div>
+
+                <!-- RENTAL HISTORY -->
+                <div class="form-section" data-section-title="Rental History">
+                    <h2 class="form-section-title">Rental History Verification</h2>
+                    <div id="rental-history-list"></div>
+                    <button type="button" class="btn btn-secondary" id="add-residence-btn" style="margin-top: 1rem;">Add Another Residence</button>
+                </div>
+
+                <!-- EMPLOYMENT -->
+                <div class="form-section" data-section-title="Employment and Income">
+                    <h2 class="form-section-title">Employment and Income Verification</h2>
+                    <div class="form-group"><label for="employmentStatus">Current Employment Status</label><select id="employmentStatus"><option value="">Select Status</option><option value="Full-Time">Full-Time</option><option value="Part-Time">Part-Time</option><option value="Self-Employed">Self-Employed</option><option value="Student">Student</option><option value="Retired">Retired</option><option value="Unemployed">Unemployed</option></select></div>
+                    <div class="form-grid"><div class="form-group"><label for="employerName">Employer / Company Name</label><input id="employerName" type="text"></div><div class="form-group"><label for="jobTitle">Job Title / Position</label><input id="jobTitle" type="text"></div></div>
+                    <div class="form-group"><label for="grossMonthlyIncome">Gross Monthly Income (from primary employment)</label><input id="grossMonthlyIncome" type="number" class="income-amount" placeholder="e.g., 5000" required></div>
+                    <div class="form-subsection"><h3>Other Income Sources</h3><div id="other-income-list"></div><button type="button" class="btn btn-secondary" id="add-income-btn">Add Income Source</button></div>
+                    <div class="form-group" style="margin-top: 1.5rem;"><label>Total Gross Monthly Income</label><input type="text" id="total-income" value="$0.00" readOnly></div>
+                    <div class="form-subsection"><h3>Proof of Income Documents</h3><div class="document-upload-list"><div class="form-group"><label for="payStubs">Recent Pay Stubs (last 2)</label><input type="file" id="payStubs" name="payStubs"></div><div class="form-group"><label for="offerLetter">Offer Letter (if new job)</label><input type="file" id="offerLetter" name="offerLetter"></div><div class="form-group"><label for="taxReturn">Most Recent Tax Return</label><input type="file" id="taxReturn" name="taxReturn"></div><div class="form-group"><label for="bankStatements">Bank Statements (last 2 months)</label><input type="file" id="bankStatements" name="bankStatements"></div></div></div>
+                    <div class="form-group" style="margin-top: 1.5rem;"><label for="employmentSignature">Authorization for Verification</label><input id="employmentSignature" type="text" placeholder="Type your full name to sign" required></div>
+                </div>
+
+                <!-- HOUSEHOLD -->
+                <div class="form-section" data-section-title="Household Information">
+                    <h2 class="form-section-title">Household Information</h2>
+                    <div id="household-list"></div>
+                    <button type="button" class="btn btn-secondary" id="add-occupant-btn" style="margin-top: 1rem;">Add Another Occupant</button>
+                </div>
+
+                <!-- REFERENCES -->
+                <div class="form-section" data-section-title="References">
+                    <h2 class="form-section-title">References</h2>
+                    <div id="references-list"></div>
+                    <button type="button" class="btn btn-secondary" id="add-reference-btn" style="margin-top: 1rem;">Add Another Reference</button>
+                </div>
+
+                <!-- VEHICLES AND PETS -->
+                <div class="form-section" data-section-title="Vehicles and Pets">
+                    <h2 class="form-section-title">Vehicles and Pets</h2>
+                    <div class="form-subsection"><h3>Vehicles</h3><div id="vehicle-list"></div><button type="button" class="btn btn-secondary" id="add-vehicle-btn">Add Vehicle</button></div>
+                    <div class="form-subsection"><h3>Pets</h3><div id="pet-list"></div><button type="button" class="btn btn-secondary" id="add-pet-btn">Add Pet</button></div>
+                </div>
+
+                <!-- CREDIT HISTORY -->
+                <div class="form-section" data-section-title="Credit History">
+                    <h2 class="form-section-title">Credit History & Reports</h2>
+                    <div class="document-upload-list"><div class="form-group"><label for="transunionReport">TransUnion SmartMove Report</label><input type="file" id="transunionReport" name="transunionReport"></div><div class="form-group"><label for="experianReport">Experian Connect Report</label><input type="file" id="experianReport" name="experianReport"></div><div class="form-group"><label for="equifaxReport">Equifax Credit Report</label><input type="file" id="equifaxReport" name="equifaxReport"></div></div>
+                </div>
+
+                <!-- CRIMINAL HISTORY -->
+                <div class="form-section" data-section-title="Criminal History">
+                    <h2 class="form-section-title">Criminal History Verification</h2>
+                    <div class="checkbox-group"><input type="checkbox" id="fcraConsentCriminal"><label for="fcraConsentCriminal">I agree and provide my express written consent for a criminal background check.</label></div>
+                </div>
+
+                <!-- EVICTION HISTORY -->
+                <div class="form-section" data-section-title="Eviction History">
+                    <h2 class="form-section-title">Eviction History</h2>
+                    <div class="checkbox-group"><input type="checkbox" id="fcraConsentEviction"><label for="fcraConsentEviction">I agree and provide my express written consent for an eviction history check.</label></div>
+                </div>
+
+                <!-- DISCLOSURES -->
+                <div class="form-section" data-section-title="Disclosures and Authorizations">
+                    <h2 class="form-section-title">Disclosures and Authorizations</h2>
+                    <div class="disclosure-text"><p>I certify that all the information provided is true and complete. I authorize verification of all information.</p></div>
+                    <div class="checkbox-group"><input type="checkbox" id="agreement"><label for="agreement">I have read, understood, and agree to the terms above.</label></div>
+                    <div class="form-group" style="margin-top: 1.5rem;"><label for="finalSignature">Applicant Signature</label><input id="finalSignature" type="text" placeholder="Type your full name to sign" required></div>
+                    <div class="form-group"><label for="finalDate">Date</label><input id="finalDate" type="date" required></div>
+                </div>
+
+                <div class="form-actions-container">
+                    <button type="button" id="createDocBtn" class="btn btn-secondary">Create Document</button>
+                    <button type="button" id="submitAppBtn" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="completed-form-tab" class="tab-content">
+            <!-- Completed form will be injected here -->
+        </div>
+    </main>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('rental-application-form');
+            const tabsContainer = document.querySelector('.tabs-container');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            let residenceCount = 0, incomeCount = 0, occupantCount = 0, referenceCount = 0, vehicleCount = 0, petCount = 0;
+
+            // --- TAB SWITCHING LOGIC ---
+            tabsContainer.addEventListener('click', (e) => {
+                if (!e.target.matches('.tab-btn')) return;
+
+                const targetTab = e.target.dataset.tab;
+
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                e.target.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+
+            // --- DYNAMIC SECTION CREATION (simplified for brevity) ---
+            const createSection = (containerId, counterFn, htmlGenerator) => {
+                const list = document.getElementById(containerId);
+                const newItem = document.createElement('div');
+                newItem.className = 'form-subsection';
+                newItem.innerHTML = htmlGenerator();
+                list.appendChild(newItem);
+            };
+            const createResidenceSection = () => { residenceCount++; createSection('rental-history-list', null, () => `<h3>Residence #${residenceCount}</h3><button type="button" class="remove-btn">&times;</button><div class="form-group"><label for="resAddress${residenceCount}">Full Address</label><input id="resAddress${residenceCount}" type="text" name="resAddress"></div><div class="form-grid"><div class="form-group"><label for="resMoveIn${residenceCount}">Move-in Date</label><input id="resMoveIn${residenceCount}" type="date" name="resMoveIn"></div><div class="form-group"><label for="resMoveOut${residenceCount}">Move-out Date</label><input id="resMoveOut${residenceCount}" type="date" name="resMoveOut"></div><div class="form-group"><label for="resLandlordName${residenceCount}">Landlord Name</label><input id="resLandlordName${residenceCount}" type="text" name="resLandlordName"></div><div class="form-group"><label for="resLandlordContact${residenceCount}">Landlord Contact</label><input id="resLandlordContact${residenceCount}" type="text" name="resLandlordContact"></div></div>`); };
+            const createIncomeSection = () => { incomeCount++; createSection('other-income-list', null, () => `<h4>Source #${incomeCount}</h4><button type="button" class="remove-btn">&times;</button><div class="form-grid"><div class="form-group"><label for="incomeSource${incomeCount}">Source of Income</label><input id="incomeSource${incomeCount}" type="text" name="incomeSource"></div><div class="form-group"><label for="incomeAmount${incomeCount}">Monthly Amount</label><input id="incomeAmount${incomeCount}" type="number" class="income-amount" name="incomeAmount"></div></div>`); };
+            const createOccupantSection = () => { occupantCount++; createSection('household-list', null, () => `<h3>Occupant #${occupantCount}</h3><button type="button" class="remove-btn">&times;</button><div class="form-group"><label>Occupant Photo</label><div class="photo-upload-container"><div class="photo-preview" id="occupant-photo-preview-${occupantCount}"><span>Photo</span></div><label for="occupantPhoto${occupantCount}" class="btn btn-secondary">Upload</label><input type="file" id="occupantPhoto${occupantCount}" data-preview-target="occupant-photo-preview-${occupantCount}" accept="image/*" style="display: none;"></div></div><div class="form-grid"><div class="form-group"><label for="occFirstName${occupantCount}">First Name</label><input id="occFirstName${occupantCount}" type="text" name="occFirstName"></div><div class="form-group"><label for="occLastName${occupantCount}">Last Name</label><input id="occLastName${occupantCount}" type="text" name="occLastName"></div><div class="form-group"><label for="occRelationship${occupantCount}">Relationship</label><input id="occRelationship${occupantCount}" type="text" name="occRelationship"></div><div class="form-group"><label for="occDob${occupantCount}">Date of Birth</label><input id="occDob${occupantCount}" type="date" name="occDob"></div></div>`); };
+            const createReferenceSection = () => { referenceCount++; createSection('references-list', null, () => `<h3>Reference #${referenceCount}</h3><button type="button" class="remove-btn">&times;</button><div class="form-grid"><div class="form-group"><label for="refName${referenceCount}">Full Name</label><input id="refName${referenceCount}" type="text" name="refName"></div><div class="form-group"><label for="refRelationship${referenceCount}">Relationship</label><input id="refRelationship${referenceCount}" type="text" name="refRelationship"></div><div class="form-group"><label for="refPhone${referenceCount}">Phone</label><input id="refPhone${referenceCount}" type="tel" name="refPhone"></div><div class="form-group"><label for="refEmail${referenceCount}">Email</label><input id="refEmail${referenceCount}" type="email" name="refEmail"></div></div>`); };
+            const createVehicleSection = () => { vehicleCount++; createSection('vehicle-list', null, () => `<h4>Vehicle #${vehicleCount}</h4><button type="button" class="remove-btn">&times;</button><div class="form-grid"><div class="form-group"><label for="vMake${vehicleCount}">Make</label><input id="vMake${vehicleCount}" type="text" name="vMake"></div><div class="form-group"><label for="vModel${vehicleCount}">Model</label><input id="vModel${vehicleCount}" type="text" name="vModel"></div><div class="form-group"><label for="vColor${vehicleCount}">Color</label><input id="vColor${vehicleCount}" type="text" name="vColor"></div></div>`); };
+            const createPetSection = () => { petCount++; createSection('pet-list', null, () => `<h4>Pet #${petCount}</h4><button type="button" class="remove-btn">&times;</button><div class="form-grid"><div class="form-group"><label for="pType${petCount}">Type</label><input id="pType${petCount}" type="text" name="pType"></div><div class="form-group"><label for="pBreed${petCount}">Breed</label><input id="pBreed${petCount}" type="text" name="pBreed"></div><div class="form-group"><label for="pName${petCount}">Name</label><input id="pName${petCount}" type="text" name="pName"></div><div class="form-group"><label for="pAge${petCount}">Age</label><input id="pAge${petCount}" type="text" name="pAge"></div><div class="form-group"><label for="pWeight${petCount}">Weight (lbs)</label><input id="pWeight${petCount}" type="text" name="pWeight"></div></div>`); };
+
+            // --- INITIALIZE & BIND EVENTS ---
+            [createResidenceSection, createIncomeSection, createOccupantSection, createReferenceSection, createVehicleSection, createPetSection].forEach(f => f());
+            document.getElementById('add-residence-btn').addEventListener('click', createResidenceSection);
+            document.getElementById('add-income-btn').addEventListener('click', createIncomeSection);
+            document.getElementById('add-occupant-btn').addEventListener('click', createOccupantSection);
+            document.getElementById('add-reference-btn').addEventListener('click', createReferenceSection);
+            document.getElementById('add-vehicle-btn').addEventListener('click', createVehicleSection);
+            document.getElementById('add-pet-btn').addEventListener('click', createPetSection);
+
+            form.addEventListener('click', e => { if (e.target.classList.contains('remove-btn')) e.target.closest('.form-subsection').remove(); });
+            form.addEventListener('change', e => {
+                if (e.target.type === 'file' && e.target.dataset.previewTarget) {
+                    const previewTarget = document.getElementById(e.target.dataset.previewTarget);
+                    if (e.target.files[0] && previewTarget) {
+                        const reader = new FileReader();
+                        reader.onload = event => previewTarget.innerHTML = `<img src="${event.target.result}" alt="Photo preview">`;
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                }
+            });
+            form.addEventListener('input', e => { if (e.target.matches('.income-amount')) updateTotalIncome(); });
+            function updateTotalIncome() {
+                 const gross = parseFloat(document.getElementById('grossMonthlyIncome').value) || 0;
+                 const others = Array.from(document.querySelectorAll('#other-income-list .income-amount')).reduce((t, el) => t + (parseFloat(el.value) || 0), 0);
+                 document.getElementById('total-income').value = `$${(gross + others).toFixed(2)}`;
+            }
+
+            // --- PROFESSIONAL PREVIEW GENERATION ---
+            function generateProfessionalPreview() {
+                let html = `<h2>Rental Application</h2><p><strong>Applicant:</strong> ${document.getElementById('fullName').value || 'N/A'}</p>`;
+
+                form.querySelectorAll('.form-section').forEach(section => {
+                    html += `<div class="preview-section"><h3>${section.dataset.sectionTitle}</h3>`;
+
+                    if (section.id === 'personal-info-section') {
+                        const photoSrc = document.querySelector('#applicant-photo-preview img')?.src;
+                        if(photoSrc) html += `<div class="preview-item"><strong>Applicant Photo:</strong><img src="${photoSrc}" class="preview-photo"></div>`;
+                    }
+
+                    section.querySelectorAll(':scope > .form-group, :scope > .form-grid > .form-group').forEach(group => {
+                        const input = group.querySelector('input:not([type=file]), select');
+                        const label = group.querySelector('label');
+                        if (input && label && input.value) {
+                            html += `<div class="preview-item"><strong>${label.textContent}:</strong><span>${input.value}</span></div>`;
+                        }
+                    });
+
+                    section.querySelectorAll('.form-subsection').forEach(sub => {
+                        const subTitle = sub.querySelector('h3, h4');
+                        if (subTitle) html += `<h4>${subTitle.textContent}</h4>`;
+                        const photoSrc = sub.querySelector('.photo-preview img')?.src;
+                        if(photoSrc) html += `<div class="preview-item"><strong>Photo:</strong><img src="${photoSrc}" class="preview-photo"></div>`;
+                        sub.querySelectorAll('.form-group').forEach(group => {
+                           const input = group.querySelector('input:not([type=file]), select');
+                           const label = group.querySelector('label');
+                           if(input && label && input.value) html += `<div class="preview-item"><strong>${label.textContent}:</strong><span>${input.value}</span></div>`;
+                        });
+                    });
+
+                    section.querySelectorAll('input[type=file]').forEach(file => { if(file.files[0]) html += `<div class="preview-item"><strong>${file.labels[0].textContent}:</strong><span>${file.files[0].name}</span></div>`; });
+                    section.querySelectorAll('input[type=checkbox]').forEach(cb => { html += `<div class="preview-item"><strong>${cb.labels[0].textContent}:</strong><span>${cb.checked ? 'Agreed' : 'Not Agreed'}</span></div>`; });
+
+                    html += '</div>';
+                });
+                return html;
+            }
+
+            // --- ACTIONS ---
+            function generateAndShowCompletedForm() {
+                const completedFormTab = document.getElementById('completed-form-tab');
+                let completedHtml = generateProfessionalPreview();
+                completedHtml += `<div class="form-actions-container" style="justify-content: center; padding-top: 2rem;">
+                                    <button type="button" id="printDocBtn" class="btn btn-primary">Print / Save Document</button>
+                                 </div>`;
+                completedFormTab.innerHTML = completedHtml;
+
+                // Switch to the completed tab
+                document.querySelector('.tab-btn[data-tab="completed-form-tab"]').click();
+
+                // Add listener to the new print button
+                 document.getElementById('printDocBtn').addEventListener('click', handlePrintDocument);
+            }
+
+            document.getElementById('createDocBtn').addEventListener('click', generateAndShowCompletedForm);
+            document.getElementById('submitAppBtn').addEventListener('click', () => {
+                generateAndShowCompletedForm();
+                // Optionally, you can add submission logic here, e.g., sending data to a server.
+                alert("Application Submitted! You can now print a copy from the 'Completed Application' tab.");
+            });
+
+            function handlePrintDocument() {
+                const previewContent = document.querySelector("#completed-form-tab .preview-section").parentElement.innerHTML;
+                const printStyles = `
+                    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 1cm; color: #212529; }
+                    h2 { font-size: 2rem; text-align: center; margin-bottom: 2rem; }
+                    h3 { font-size: 1.5rem; color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 0.5rem; margin-top: 2rem; page-break-before: always; }
+                    div.preview-section:first-of-type > h3 { page-break-before: auto; }
+                    h4 { font-size: 1.2rem; color: #6c757d; margin-top: 1.5rem; border-bottom: 1px solid #dee2e6; padding-bottom: .3rem;}
+                    .preview-item { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; margin-bottom: 0.75rem; page-break-inside: avoid; }
+                    .preview-item strong { font-weight: 600; }
+                    .preview-photo { max-width: 120px; border-radius: 8px; border: 1px solid #dee2e6; }
+                    .form-actions-container { display: none; } /* Hide print button in print view */
+                `;
+
+                const printWindow = window.open('', '', 'height=800,width=800');
+                printWindow.document.write(`<html><head><title>Rental Application</title><style>${printStyles}</style></head><body>${previewContent}</body></html>`);
+                printWindow.document.close();
+                printWindow.focus();
+                printWindow.print();
+            }
+        });
+    </script>
+</body>
+</html>
